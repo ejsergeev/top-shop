@@ -1,0 +1,6 @@
+/vendor/
+composer.phar
+/config/local.php
+.idea/
+.vscode/
+.DS_Store
