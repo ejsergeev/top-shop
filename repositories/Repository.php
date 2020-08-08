@@ -2,6 +2,7 @@
 
 namespace App\repositories;
 
+use App\entities\Entity;
 use App\services\DB;
 
 abstract class Repository
@@ -55,40 +56,54 @@ abstract class Repository
       return $this->db->findAll($sql);
   }
 
-  public function insert($entity)
+  public function insert(Entity $entity)
   {
-      foreach ($entity as $fieldName => $value) {
-              $params[':' . $fieldName] = $value;
-          }
+      $fields = [];
+      $params = [];
 
-          $sql = "INSERT INTO {$this->getTableName()} VALUES (" . implode(', ', array_keys($params)) . ")";
-          $this->db->exec($sql, $params);
+      foreach (get_object_vars($entity) as $fieldName => $value) {
+          if ($fieldName == 'id') {
+              continue;
+          }
+          $fields[] = $fieldName;
+          $params[':' . $fieldName] = $value;
+      }
+
+      $sql = "INSERT INTO {$this->getTableName()} (" . implode(', ', $fields) . ")"
+          . " VALUES (" . implode(', ', array_keys($params)) . ")";
+      $this->db->exec($sql, $params);
+
+      $entity->id = $this->db->lastInsertId();
   }
 
   public function update(Entity $entity)
   {
-      foreach ($entity as $fieldName => $value) {
-              $params[':' . $fieldName] = $value;
-              if($fieldName != 'id') {
-                  $set[] = $fieldName . '=' . ':' . $fieldName;
-              }
+      $set = [];
+      $params = [];
+
+      foreach (get_object_vars($entity) as $fieldName => $value) {
+          $params[':' . $fieldName] = $value;
+          if ($fieldName != 'id') {
+              $set[] = $fieldName . ' = :' . $fieldName;
           }
+      }
 
-      $sql = "UPDATE {$this->getTableName()} SET " . implode(', ', $set) .  " where id=:id";
+      $sql = "UPDATE {$this->getTableName()} SET " . implode(', ', $set) . " WHERE id = :id";
       $this->db->exec($sql, $params);
-
   }
 
   public function delete(Entity $entity)
   {
-      $sql = "DELETE from {$this->getTableName()} where id=" . $entity->id;
-      $this->db->exec($sql);
+      $sql = "DELETE FROM {$this->getTableName()} WHERE id = :id";
+      $this->db->exec($sql, [':id' => $entity->id]);
   }
 
-  public function save($entity)
+  public function save(Entity $entity)
   {
       if (empty($entity->id)) {
           $this->insert($entity);
-      } else $this->update($entity);
+      } else {
+          $this->update($entity);
+      }
   }
 }

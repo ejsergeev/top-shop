@@ -78,6 +78,11 @@ class DB
         $this->query($sql, $params);
     }
 
+    public function lastInsertId()
+    {
+        return $this->getConnection()->lastInsertId();
+    }
+
     public function queryObject(string $sql, $className, array $params = [])
     {
         $PDOStatement = $this->query($sql, $params);
