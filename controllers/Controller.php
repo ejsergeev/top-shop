@@ -2,18 +2,19 @@
 
 namespace App\controllers;
 
-use App\services\renderers\TemplateRenderer;
+use App\core\App;
+use App\services\renderers\TwigRenderer;
 
 
 /**
-*@var App
-*@property TemplateRenderer $renderer
-*/
+ * @property TwigRenderer $renderer
+ */
 
 abstract class Controller
 {
     protected $defaultAction = 'all';
     public $renderer;
+    /** @var App */
     protected $app;
 
     public function __construct($renderer, $app)
@@ -22,27 +23,30 @@ abstract class Controller
         $this->app = $app;
     }
 
-    public function run ($actionName)
+    public function run($actionName)
     {
+        $action = empty($actionName) ? $this->defaultAction : $actionName;
+        $method = $action . 'Action';
 
-        $action = $actionName;
+        if (!method_exists($this, $method)) {
+            return $this->notFound();
+        }
 
-        if(!method_exists($this, $action . 'Action')) {
-            $action = $this->defaultAction;
-            echo $this->renderer->render('404');
-        } else {
-            $action .= 'Action';
-            return $this->$action();
-          }
-
+        return $this->$method();
     }
 
-    protected function render ($template, $params)
+    protected function render($template, $params = [])
     {
         return $this->renderer->render($template, $params);
     }
 
-    protected function getMenu ()
+    protected function notFound()
+    {
+        http_response_code(404);
+        return $this->render('404', ['menu' => $this->getMenu()]);
+    }
+
+    protected function getMenu()
     {
       return [
         [
@@ -69,7 +73,7 @@ abstract class Controller
       ];
     }
 
-    public function getRepository ($repositoryName)
+    public function getRepository($repositoryName)
     {
       return $this->app->db->getRepository($repositoryName);
     }

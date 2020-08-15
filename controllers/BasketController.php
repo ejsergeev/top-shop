@@ -15,7 +15,7 @@ class BasketController extends Controller
       $hasAdd = $this->app->basketService->add($request, $goodRepository);
 
       if (!$hasAdd) {
-          return $this->render('404');
+          return $this->notFound();
       }
 
       $request->redirectApp('The item has been added into your basket');
@@ -29,7 +29,7 @@ class BasketController extends Controller
     $hasRemoved = $this->app->basketService->remove($request);
 
     if (!$hasRemoved) {
-        return $this->render('404');
+        return $this->notFound();
     }
 
     $request->redirectApp('The item has been deleted from your basket');
@@ -43,7 +43,7 @@ class BasketController extends Controller
       $hasDeleted = $this->app->basketService->delete($request);
 
       if (!$hasDeleted) {
-          return $this->render('404');
+          return $this->notFound();
       }
 
     $request->redirectApp('The item has been deleted from your basket');

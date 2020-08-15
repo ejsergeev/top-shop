@@ -23,7 +23,7 @@ class OrderController extends Controller
       $hasAdd = $this->app->orderService->add($request, $orderRepository);
 
       if (!$hasAdd) {
-          return $this->render('404');
+          return $this->notFound();
       }
 
       header('location: /gbphp/good/all');
