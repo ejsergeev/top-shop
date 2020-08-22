@@ -25,7 +25,7 @@ a {
   box-shadow: 0 0 5px gray;
 }
 
-li a {
+.nav__item a {
   display: block;
   text-decoration: none;
   color: #0e1111;
@@ -34,7 +34,7 @@ li a {
   transition: border-bottom 1s;
 }
 
-li a:after {
+.nav__item a:after {
     display:block;
     content: '';
     border-bottom: solid 1px #0e1111;
@@ -42,9 +42,9 @@ li a:after {
     transition: transform 250ms ease-in-out;
 }
 
-li a:hover:after { transform: scaleX(1); }
-li a.fromRight:after{ transform-origin:100% 50%; }
-li a.fromLeft:after{  transform-origin:  0% 50%; }
+.nav__item a:hover:after { transform: scaleX(1); }
+.nav__item a.fromRight:after{ transform-origin:100% 50%; }
+.nav__item a.fromLeft:after{  transform-origin:  0% 50%; }
 
 .nav {
   display: flex;
