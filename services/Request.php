@@ -12,77 +12,100 @@ class Request
 
   public function __construct()
   {
-    session_start();
-    $this->queryString = $_SERVER['REQUEST_URI'];
+    if (session_status() !== PHP_SESSION_ACTIVE) {
+      session_start();
+    }
+    $this->queryString = $_SERVER['REQUEST_URI'] ?? '/';
     $this->prepareRequest();
   }
 
-  public function prepareRequest ()
+  public function prepareRequest()
   {
     $this->params = [
       'get' => $_GET,
       'post' => $_POST,
     ];
 
-    $pattern = "#(?P<controller>\w+)[/]?(?P<action>\w+)?[/]?[?]?(?P<params>.*)#ui";
-    preg_match_all($pattern, $this->queryString, $matches);
+    $path = trim((string)parse_url($this->queryString, PHP_URL_PATH), '/');
+    $parts = explode('/', $path);
 
-    if(!empty($matches['controller'][0])) {
-      $this->actionName = $matches['action'][0];
-      $this->controllerName = $matches['controller'][0];
-      $this->params = $matches['params'][0];
+    if (!empty($parts[0]) && preg_match('#^\w+$#', $parts[0])) {
+      $this->controllerName = $parts[0];
+      $this->actionName = '';
+
+      if (!empty($parts[1]) && preg_match('#^\w+$#', $parts[1])) {
+        $this->actionName = $parts[1];
+      }
     }
 
-    if(!empty($_GET['id'])) {
+    if (!empty($_GET['id'])) {
       $this->id = (int)$_GET['id'];
     }
   }
 
-
-
-  public function getAction ()
+  public function getAction()
   {
     return $this->actionName;
   }
 
-  public function getController ()
+  public function getController()
   {
     return $this->controllerName;
   }
 
-  public function getId ()
+  public function getId()
   {
     return $this->id;
   }
 
+  public function isPost()
+  {
+    return ($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST';
+  }
+
+  public function get($key, $default = null)
+  {
+    return $this->params['get'][$key] ?? $default;
+  }
+
+  public function post($key, $default = null)
+  {
+    return $this->params['post'][$key] ?? $default;
+  }
+
   public function getSession($key = null)
-    {
-        if (empty($key)) {
-            return $_SESSION;
-        }
-
-        if (empty($_SESSION[$key])) {
-            return [];
-        }
-
-        return $_SESSION[$key];
+  {
+    if (empty($key)) {
+      return $_SESSION;
     }
 
-    public function setSession($key, $value)
-    {
-        $_SESSION[$key] = $value;
+    if (empty($_SESSION[$key])) {
+      return [];
     }
 
-    public function sessionDestroy()
-    {
-        session_destroy();
-    }
+    return $_SESSION[$key];
+  }
 
-    public function redirectApp($msg = '')
-    {
-        if (!empty($msg)) {
-            $this->setSession('msg', $msg);
-        }
-        header('location: ' . $_SERVER['HTTP_REFERER']);
+  public function setSession($key, $value)
+  {
+    $_SESSION[$key] = $value;
+  }
+
+  public function sessionDestroy()
+  {
+    session_destroy();
+  }
+
+  public function redirect($url, $msg = '')
+  {
+    if (!empty($msg)) {
+      $this->setSession('msg', $msg);
     }
+    header('Location: ' . $url);
+  }
+
+  public function redirectApp($msg = '')
+  {
+    $this->redirect($_SERVER['HTTP_REFERER'] ?? '/', $msg);
+  }
 }

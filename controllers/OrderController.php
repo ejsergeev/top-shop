@@ -26,6 +26,7 @@ class OrderController extends Controller
           return $this->notFound();
       }
 
-      header('location: /gbphp/good/all');
+      $request->redirect('/good/all', 'Your order has been placed');
+      return '';
   }
 }

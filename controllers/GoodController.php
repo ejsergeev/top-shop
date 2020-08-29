@@ -40,7 +40,8 @@ class GoodController extends Controller
 
         $this->getRepository('Good')->save($good);
 
-      header('location: /gbphp/good/all');
+        $this->app->request->redirect('/good/all', 'The item has been added');
+        return '';
     }
 
       return $this->render('goodAdd', ['menu' => $this->getMenu()]);
