@@ -96,6 +96,14 @@ class Request
     session_destroy();
   }
 
+  public function getFlash()
+  {
+    $msg = $this->getSession('msg');
+    unset($_SESSION['msg']);
+
+    return empty($msg) ? '' : $msg;
+  }
+
   public function redirect($url, $msg = '')
   {
     if (!empty($msg)) {

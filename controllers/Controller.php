@@ -37,13 +37,18 @@ abstract class Controller
 
     protected function render($template, $params = [])
     {
+        $params += [
+            'menu' => $this->getMenu(),
+            'flash' => $this->app->request->getFlash(),
+        ];
+
         return $this->renderer->render($template, $params);
     }
 
     protected function notFound()
     {
         http_response_code(404);
-        return $this->render('404', ['menu' => $this->getMenu()]);
+        return $this->render('404');
     }
 
     protected function getMenu()

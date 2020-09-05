@@ -56,11 +56,10 @@ class BasketController extends Controller
         return $this->render('basket',
         [
           'basket' => $_SESSION['goods'],
-          'menu' => $this->getMenu(),
           'title' => 'Basket'
         ]);
     } else {
-      return $this->render('basket', ['basket' => null, 'menu' => $this->getMenu()]);
+      return $this->render('basket', ['basket' => null]);
     }
   }
 

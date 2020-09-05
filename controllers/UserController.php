@@ -11,8 +11,7 @@ class UserController extends Controller
         $users = $this->getRepository('User')->getAllObj();
 
         return $this->render('userAll', [
-          'users' => $users,
-          'menu' => $this->getMenu()
+          'users' => $users
         ]);
     }
 
@@ -22,8 +21,7 @@ class UserController extends Controller
         $user = $this->getRepository('User')->getOneObj($id);
 
         return $this->render('userOne', [
-          'user' => $user,
-          'menu' => $this->getMenu()
+          'user' => $user
         ]);
     }
 

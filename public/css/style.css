@@ -132,3 +132,10 @@ a {
 .mb-20 {
   margin-bottom: 20px;
 }
+
+.flash {
+  padding: 10px 15px;
+  margin-bottom: 20px;
+  border: 1px solid #0e1111;
+  background: #f4f4f4;
+}

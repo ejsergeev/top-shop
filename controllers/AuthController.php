@@ -13,7 +13,7 @@ class AuthController extends Controller
       //echo password_hash('123456', PASSWORD_DEFAULT);
       //$2y$10$lvC0V/8Hys8LQp.hSWC29ujbVwHeMm7fxP6wZRKLAbvZbDwer4SQi
 
-      return $this->render('auth', ['menu' => $this->getMenu()]);
+      return $this->render('auth');
   }
 
   public function signAction() {

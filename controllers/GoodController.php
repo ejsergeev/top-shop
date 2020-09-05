@@ -14,8 +14,7 @@ class GoodController extends Controller
           'goodAll',
           [
             'goods' => $goods,
-            'title' => $this->app->getConfig('title'),
-            'menu' => $this->getMenu()
+            'title' => $this->app->getConfig('title')
           ]
         );
     }
@@ -24,8 +23,7 @@ class GoodController extends Controller
         $id = $_GET['id'];
         $good = $this->getRepository('Good')->getOneObj($id);
         return $this->render('goodOne', [
-          'good' => $good,
-          'menu' => $this->getMenu()
+          'good' => $good
         ]);
     }
 
@@ -44,7 +42,7 @@ class GoodController extends Controller
         return '';
     }
 
-      return $this->render('goodAdd', ['menu' => $this->getMenu()]);
+      return $this->render('goodAdd');
 
     }
 

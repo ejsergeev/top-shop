@@ -11,7 +11,7 @@ class OrderController extends Controller
 
 
   public function addAction(){
-    return $this->render('order', ['menu' => $this->getMenu()]);
+    return $this->render('order');
   }
 
   public function Action()
