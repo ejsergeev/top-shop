@@ -139,3 +139,50 @@ a {
   border: 1px solid #0e1111;
   background: #f4f4f4;
 }
+
+.good-add {
+  display: flex;
+  flex-direction: column;
+  max-width: 400px;
+}
+
+.good-add input, .good-add textarea {
+  padding: 8px;
+  margin-bottom: 10px;
+  font-family: inherit;
+}
+
+.good-add textarea {
+  min-height: 80px;
+}
+
+.form__error {
+  color: #b00020;
+  margin: -6px 0 10px;
+  font-size: 14px;
+}
+
+.good {
+  display: flex;
+}
+
+.good__img {
+  max-width: 300px;
+  margin-right: 20px;
+}
+
+.good__info p {
+  margin-bottom: 10px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 8px 16px;
+  border: 1px solid #0e1111;
+  color: #0e1111;
+}
+
+.btn:hover {
+  background: #0e1111;
+  color: #fff;
+}

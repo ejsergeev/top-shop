@@ -1,16 +1,22 @@
 {% extends "main.twig" %}
 
-{% block title %}Add{% endblock %}
+{% block title %}Add Good{% endblock %}
 
 {% block content %}
+<h1>Add Good</h1>
 
-<form class="good-add" method="post">
+<form class="good-add" method="post" action="/good/add">
+  <input type="text" name="good_name" placeholder="Good name..." value="{{ form.good_name }}">
+  {% if errors.good_name %}<p class="form__error">{{ errors.good_name }}</p>{% endif %}
 
-<input type="text" name="good_name" placeholder="Good name..."> <br>
-<input type="text" name="good_description" placeholder="Good description..."> <br>
-<input type="text" name="good_price" placeholder="Good price..."> <br>
-<input type="submit" value="Submit">
+  <textarea name="good_description" placeholder="Good description...">{{ form.good_description }}</textarea>
 
+  <input type="text" name="good_price" placeholder="Good price..." value="{{ form.good_price }}">
+  {% if errors.good_price %}<p class="form__error">{{ errors.good_price }}</p>{% endif %}
+
+  <input type="text" name="good_image" placeholder="Image URL (optional)" value="{{ form.good_image }}">
+  {% if errors.good_image %}<p class="form__error">{{ errors.good_image }}</p>{% endif %}
+
+  <input type="submit" value="Submit">
 </form>
-
 {% endblock %}

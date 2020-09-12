@@ -2,48 +2,89 @@
 
 namespace App\controllers;
 
-use App\repositories\GoodRepository;
 use App\entities\Good;
-
 
 class GoodController extends Controller
 {
-    public function allAction() {
+    public function allAction()
+    {
         $goods = $this->getRepository('Good')->getAllObj();
-        return $this->render(
-          'goodAll',
-          [
+
+        return $this->render('goodAll', [
             'goods' => $goods,
-            'title' => $this->app->getConfig('title')
-          ]
-        );
+            'title' => $this->app->getConfig('title'),
+        ]);
     }
 
-    public function oneAction() {
-        $id = $_GET['id'];
-        $good = $this->getRepository('Good')->getOneObj($id);
-        return $this->render('goodOne', [
-          'good' => $good
-        ]);
+    public function oneAction()
+    {
+        $id = $this->app->request->getId();
+        $good = empty($id) ? null : $this->getRepository('Good')->getOneObj($id);
+
+        if (empty($good)) {
+            return $this->notFound();
+        }
+
+        return $this->render('goodOne', ['good' => $good]);
     }
 
     public function addAction()
     {
-      if($_SERVER['REQUEST_METHOD'] == 'POST') {
+        $request = $this->app->request;
+        $errors = [];
+        $form = [
+            'good_name' => '',
+            'good_description' => '',
+            'good_price' => '',
+            'good_image' => '',
+        ];
 
-        $good = new Good();
-        $good->good_name = $_POST['good_name'];
-        $good->good_description = $_POST['good_description'];
-        $good->good_price = $_POST['good_price'];
+        if ($request->isPost()) {
+            foreach ($form as $field => $value) {
+                $form[$field] = trim((string)$request->post($field, ''));
+            }
 
-        $this->getRepository('Good')->save($good);
+            $errors = $this->validate($form);
 
-        $this->app->request->redirect('/good/all', 'The item has been added');
-        return '';
+            if (empty($errors)) {
+                $good = new Good();
+                $good->good_name = $form['good_name'];
+                $good->good_description = $form['good_description'];
+                $good->good_price = round((float)$form['good_price'], 2);
+                $good->good_image = $form['good_image'] ?: null;
+
+                $this->getRepository('Good')->save($good);
+
+                $request->redirect('/good/one?id=' . $good->id, 'The item has been added');
+                return '';
+            }
+        }
+
+        return $this->render('goodAdd', [
+            'form' => $form,
+            'errors' => $errors,
+        ]);
     }
 
-      return $this->render('goodAdd');
+    protected function validate(array $form)
+    {
+        $errors = [];
 
+        if ($form['good_name'] === '') {
+            $errors['good_name'] = 'Name is required';
+        } elseif (mb_strlen($form['good_name']) > 150) {
+            $errors['good_name'] = 'Name is too long';
+        }
+
+        if (!is_numeric($form['good_price']) || (float)$form['good_price'] <= 0) {
+            $errors['good_price'] = 'Price must be a positive number';
+        }
+
+        if ($form['good_image'] !== '' && !filter_var($form['good_image'], FILTER_VALIDATE_URL)
+            && strpos($form['good_image'], '/') !== 0) {
+            $errors['good_image'] = 'Image must be a URL or an absolute path';
+        }
+
+        return $errors;
     }
-
 }

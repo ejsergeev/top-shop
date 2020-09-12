@@ -1,9 +1,17 @@
 {% extends "main.twig" %}
 
-{% block title %}Item{% endblock %}
+{% block title %}{{ good.good_name }}{% endblock %}
 
 {% block content %}
-  <h1>Good Details</h1>
-  <p><b>NAME:</b> {{good.good_name}}</p>
-  <p><b>DESCRIPTION:</b> {{good.good_description}}</p>
+  <h1>{{ good.good_name }}</h1>
+  <div class="good">
+    {% if good.good_image %}
+      <img class="item__img good__img" src="{{ good.good_image }}" alt="{{ good.good_name }}">
+    {% endif %}
+    <div class="good__info">
+      <p><b>PRICE:</b> {{ good.good_price|number_format(2, '.', ' ') }}</p>
+      <p><b>DESCRIPTION:</b> {{ good.good_description }}</p>
+      <a class="btn" href="/basket/add?id={{ good.id }}">Add to basket</a>
+    </div>
+  </div>
 {% endblock %}
