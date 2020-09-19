@@ -1,29 +1,32 @@
 {% extends "main.twig" %}
 
-  {% block title %}{{title}}{% endblock %}
+{% block title %}{{ title }}{% endblock %}
+
 {% block content %}
-<script>
-    function addGood(id){
-      jQuery.ajax({
-        url:'http://localhost/gbphp/basket/ajax',
-        success: function(response){
-          console.log(response);
-        }
-      });
-    }
-</script>
   <h1>Goods</h1>
   <div class="goods">
       {% for good in goods %}
       <div class="goods__item">
-          <img class="item__img" src="{{good.good_image}}">
-          <a href='/good/one?id={{good.id}}'>{{ good.good_name}}</a><br>
-          <p>{{good.good_price}}</p>
-          <a href='/basket/add?id={{good.id}}'>Add to basket</a><br>
+          {% if good.good_image %}
+            <img class="item__img" src="{{ good.good_image }}" alt="{{ good.good_name }}">
+          {% endif %}
+          <a href="/good/one?id={{ good.id }}">{{ good.good_name }}</a>
+          <p>{{ good.good_price|number_format(2, '.', ' ') }}</p>
+          <a href="/basket/add?id={{ good.id }}">Add to basket</a>
       </div>
+      {% else %}
+      <p>No goods yet</p>
       {% endfor %}
   </div>
-  <div class="more">
-    <a href="?lim=">More..</a>
+  {% if pages > 1 %}
+  <div class="pagination">
+    {% if page > 1 %}
+      <a href="/good/all?page={{ page - 1 }}">&larr; Prev</a>
+    {% endif %}
+    <span>Page {{ page }} of {{ pages }}</span>
+    {% if page < pages %}
+      <a href="/good/all?page={{ page + 1 }}">Next &rarr;</a>
+    {% endif %}
   </div>
+  {% endif %}
 {% endblock %}

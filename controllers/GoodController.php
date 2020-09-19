@@ -6,12 +6,25 @@ use App\entities\Good;
 
 class GoodController extends Controller
 {
+    const PER_PAGE = 8;
+
     public function allAction()
     {
-        $goods = $this->getRepository('Good')->getAllObj();
+        $repository = $this->getRepository('Good');
+        $page = max(1, (int)$this->app->request->get('page', 1));
+        $total = $repository->count();
+        $pages = max(1, (int)ceil($total / self::PER_PAGE));
+
+        if ($page > $pages) {
+            return $this->notFound();
+        }
+
+        $goods = $repository->getPage(self::PER_PAGE, ($page - 1) * self::PER_PAGE);
 
         return $this->render('goodAll', [
             'goods' => $goods,
+            'page' => $page,
+            'pages' => $pages,
             'title' => $this->app->getConfig('title'),
         ]);
     }

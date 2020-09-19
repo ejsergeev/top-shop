@@ -186,3 +186,19 @@ a {
   background: #0e1111;
   color: #fff;
 }
+
+.goods__item {
+  width: 22%;
+  box-sizing: border-box;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  margin: 20px 0;
+}
+
+.pagination a {
+  color: #0e1111;
+}

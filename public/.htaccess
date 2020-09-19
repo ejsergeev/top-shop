@@ -1,12 +1,7 @@
-#AddDefaultCharset UTF-8
-#DirectoryIndex index.php index.html
+AddDefaultCharset UTF-8
+DirectoryIndex index.php
 
 RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
-RewriteRule ^(.*)$ index.php?params=$1 [L,QSA]
-RewriteCond %{REQUEST_URI} !(public|css)
-RewriteCond %{REQUEST_URI} !(\.css|\.js|\.png|\.jpg|\.gif|robots\.txt)$ [NC]
-#RewriteBase /gbphp/
-#RewriteRule ^(.*)$ index.php?$1 [L,QSA]
-#RewriteRule . index.php
+RewriteRule ^(.*)$ index.php [L,QSA]

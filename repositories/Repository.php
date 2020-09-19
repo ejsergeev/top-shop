@@ -46,8 +46,22 @@ abstract class Repository
   public function getAllObj()
   {
       $tableName = $this->getTableName();
-      $sql = "SELECT * FROM {$tableName} LIMIT 8";
+      $sql = "SELECT * FROM {$tableName}";
       return $this->db->queryObjects($sql, $this->getEntityName());
+  }
+
+  public function getPage($limit, $offset = 0)
+  {
+      $limit = max(1, (int)$limit);
+      $offset = max(0, (int)$offset);
+      $sql = "SELECT * FROM {$this->getTableName()} ORDER BY id LIMIT {$limit} OFFSET {$offset}";
+      return $this->db->queryObjects($sql, $this->getEntityName());
+  }
+
+  public function count()
+  {
+      $sql = "SELECT COUNT(*) AS cnt FROM {$this->getTableName()}";
+      return (int)$this->db->find($sql)['cnt'];
   }
 
   public function getAll()

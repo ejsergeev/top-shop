@@ -63,9 +63,4 @@ class BasketController extends Controller
     }
   }
 
-  public function ajaxAction()
-  {
-    return 'OK';
-  }
-
 }
