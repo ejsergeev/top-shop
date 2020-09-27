@@ -1,10 +1,12 @@
 {% extends "main.twig" %}
 
-{% block title %}User ID ({{user.id}}){% endblock %}
+{% block title %}User ID ({{ user.id }}){% endblock %}
 
 {% block content %}
   <h1>User Details</h1>
-  <p><b>LOGIN:</b> {{user.user_login}}</p>
-  <p><b>NAME:</b> {{user.user_name}}</p>
-  <p><b>LAST NAME:</b> {{user.user_surname}}</p>
+  <p><b>LOGIN:</b> {{ user.user_login }}</p>
+  <p><b>NAME:</b> {{ user.user_name }}</p>
+  <p><b>LAST NAME:</b> {{ user.user_surname }}</p>
+  <p><b>EMAIL:</b> {{ user.user_email }}</p>
+  <p><b>PHONE:</b> {{ user.user_phone }}</p>
 {% endblock %}

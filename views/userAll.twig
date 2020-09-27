@@ -4,10 +4,14 @@
 
 {% block content %}
   <h1>Users</h1>
-  <ul>
+  <ul class="users">
       {% for user in users %}
-          <p>{{user.user_name}} {{user.user.user_surname}}</p>
-          <a href='/user/one?id={{user.id}}'>{{ user.user_login|e }}</a><br>
+          <li class="users__item">
+            <a href="/user/one?id={{ user.id }}">{{ user.user_login }}</a>
+            <span>{{ user.user_name }} {{ user.user_surname }}</span>
+          </li>
+      {% else %}
+          <li>No users yet</li>
       {% endfor %}
   </ul>
 {% endblock %}

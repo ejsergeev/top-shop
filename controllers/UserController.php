@@ -2,8 +2,6 @@
 
 namespace App\controllers;
 
-use App\repositories\UserRepository;
-
 class UserController extends Controller
 {
     public function allAction ()
@@ -17,8 +15,12 @@ class UserController extends Controller
 
     public function oneAction ()
     {
-        $id = (int)$_GET['id'];
-        $user = $this->getRepository('User')->getOneObj($id);
+        $id = $this->app->request->getId();
+        $user = empty($id) ? null : $this->getRepository('User')->getOneObj($id);
+
+        if (empty($user)) {
+            return $this->notFound();
+        }
 
         return $this->render('userOne', [
           'user' => $user

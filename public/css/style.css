@@ -202,3 +202,20 @@ a {
 .pagination a {
   color: #0e1111;
 }
+
+.users {
+  list-style: none;
+}
+
+.users__item {
+  display: flex;
+  gap: 20px;
+  padding: 8px 0;
+  border-bottom: 1px solid #ddd;
+}
+
+.users__item a {
+  color: #0e1111;
+  font-weight: bold;
+  min-width: 150px;
+}
