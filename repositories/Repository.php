@@ -43,6 +43,16 @@ abstract class Repository
       return $this->db->queryObject($sql, $this->getEntityName(), $params);
   }
 
+  public function getOneBy($field, $value)
+  {
+      if (!preg_match('#^\w+$#', $field)) {
+          throw new \InvalidArgumentException('Invalid field name: ' . $field);
+      }
+
+      $sql = "SELECT * FROM {$this->getTableName()} WHERE {$field} = :value LIMIT 1";
+      return $this->db->queryObject($sql, $this->getEntityName(), [':value' => $value]);
+  }
+
   public function getAllObj()
   {
       $tableName = $this->getTableName();

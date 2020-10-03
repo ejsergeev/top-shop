@@ -15,4 +15,13 @@ class UserRepository extends Repository
   {
     return User::class;
   }
+
+  /**
+   * @param string $login
+   * @return User|false
+   */
+  public function getByLogin($login)
+  {
+    return $this->getOneBy('user_login', $login);
+  }
 }
