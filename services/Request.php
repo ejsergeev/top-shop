@@ -91,6 +91,13 @@ class Request
     $_SESSION[$key] = $value;
   }
 
+  public function regenerateSession()
+  {
+    if (session_status() === PHP_SESSION_ACTIVE) {
+      session_regenerate_id(true);
+    }
+  }
+
   public function sessionDestroy()
   {
     session_destroy();
