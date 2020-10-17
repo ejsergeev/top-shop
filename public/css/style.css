@@ -219,3 +219,21 @@ a {
   font-weight: bold;
   min-width: 150px;
 }
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.header__logo {
+  color: #fff;
+  font-size: 32px;
+  letter-spacing: 4px;
+}
+
+.header__user {
+  color: #fff;
+}

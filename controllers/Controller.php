@@ -40,6 +40,7 @@ abstract class Controller
         $params += [
             'menu' => $this->getMenu(),
             'flash' => $this->app->request->getFlash(),
+            'user' => $this->app->authService->getUser(),
         ];
 
         return $this->renderer->render($template, $params);
@@ -53,29 +54,20 @@ abstract class Controller
 
     protected function getMenu()
     {
-      return [
-        [
-          'name' => 'Login',
-          'href' => '/auth/login'
-        ],
-        [
-          'name' => 'All Users',
-          'href' => '/user/all'
-        ],
-        [
-          'name' => 'All Goods',
-          'href' => '/good/all'
-        ],
-        [
-          'name' => 'Add Good',
-          'href' => '/good/add'
-        ],
-        [
-          'name' => 'Basket',
-          'href' => '/basket/all'
-        ]
+        $menu = [
+            ['name' => 'All Goods', 'href' => '/good/all'],
+            ['name' => 'All Users', 'href' => '/user/all'],
+            ['name' => 'Add Good', 'href' => '/good/add'],
+            ['name' => 'Basket', 'href' => '/basket/all'],
+        ];
 
-      ];
+        if ($this->app->authService->isAuth()) {
+            $menu[] = ['name' => 'Logout', 'href' => '/auth/logout'];
+        } else {
+            $menu[] = ['name' => 'Login', 'href' => '/auth/login'];
+        }
+
+        return $menu;
     }
 
     public function getRepository($repositoryName)

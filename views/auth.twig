@@ -1,13 +1,14 @@
 {% extends 'main.twig' %}
 
+{% block title %}Login{% endblock %}
+
 {% block content %}
+<h1>Login</h1>
 
-<form class="good-add" method="post" action='sign'>
-
-<input type="text" name="user_login" placeholder="Your login"> <br>
-<input type="password" name="user_password" placeholder="Enter your password"> <br>
-<input type="submit" value="Submit">
-
+<form class="good-add" method="post" action="/auth/login">
+  {% if error %}<p class="form__error">{{ error }}</p>{% endif %}
+  <input type="text" name="user_login" placeholder="Your login" value="{{ login }}" required>
+  <input type="password" name="user_password" placeholder="Enter your password" required>
+  <input type="submit" value="Sign in">
 </form>
-
 {% endblock %}
