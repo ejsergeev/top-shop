@@ -43,6 +43,10 @@ class GoodController extends Controller
 
     public function addAction()
     {
+        if (($response = $this->denyUnlessAdmin()) !== null) {
+            return $response;
+        }
+
         $request = $this->app->request;
         $errors = [];
         $form = [

@@ -52,16 +52,42 @@ abstract class Controller
         return $this->render('404');
     }
 
+    /**
+     * Returns a response when the current user is not an admin, null otherwise
+     * @return string|null
+     */
+    protected function denyUnlessAdmin()
+    {
+        $authService = $this->app->authService;
+
+        if ($authService->isAdmin()) {
+            return null;
+        }
+
+        if (!$authService->isAuth()) {
+            $this->app->request->redirect('/auth/login', 'Please log in to continue');
+            return '';
+        }
+
+        http_response_code(403);
+        return $this->render('403');
+    }
+
     protected function getMenu()
     {
+        $authService = $this->app->authService;
         $menu = [
             ['name' => 'All Goods', 'href' => '/good/all'],
-            ['name' => 'All Users', 'href' => '/user/all'],
-            ['name' => 'Add Good', 'href' => '/good/add'],
-            ['name' => 'Basket', 'href' => '/basket/all'],
         ];
 
-        if ($this->app->authService->isAuth()) {
+        if ($authService->isAdmin()) {
+            $menu[] = ['name' => 'All Users', 'href' => '/user/all'];
+            $menu[] = ['name' => 'Add Good', 'href' => '/good/add'];
+        }
+
+        $menu[] = ['name' => 'Basket', 'href' => '/basket/all'];
+
+        if ($authService->isAuth()) {
             $menu[] = ['name' => 'Logout', 'href' => '/auth/logout'];
         } else {
             $menu[] = ['name' => 'Login', 'href' => '/auth/login'];
