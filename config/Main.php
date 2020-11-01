@@ -30,6 +30,9 @@ return [
     'OrderRepository' => [
       'class' => App\repositories\OrderRepository::class
     ],
+    'OrderItemRepository' => [
+      'class' => App\repositories\OrderItemRepository::class
+    ],
     'basketService' => [
       'class' => App\services\BasketService::class
     ],
