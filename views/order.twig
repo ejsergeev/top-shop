@@ -1,16 +1,20 @@
 {% extends "main.twig" %}
 
-{% block title %}{% endblock %}
+{% block title %}Checkout{% endblock %}
 
 {% block content %}
+<h1>Checkout</h1>
 
-<form class="good-add" method="post">
+<form class="good-add" method="post" action="/order/add">
+  <input type="text" name="name" placeholder="Your name" value="{{ form.name }}">
+  {% if errors.name %}<p class="form__error">{{ errors.name }}</p>{% endif %}
 
-<input type="text" name="good_name" placeholder="Good name..."> <br>
-<input type="text" name="good_description" placeholder="Good description..."> <br>
-<input type="text" name="good_price" placeholder="Good price..."> <br>
-<input type="submit" value="Submit">
+  <input type="text" name="phone" placeholder="Phone number" value="{{ form.phone }}">
+  {% if errors.phone %}<p class="form__error">{{ errors.phone }}</p>{% endif %}
 
+  <textarea name="address" placeholder="Delivery address">{{ form.address }}</textarea>
+  {% if errors.address %}<p class="form__error">{{ errors.address }}</p>{% endif %}
+
+  <input type="submit" value="Place the order">
 </form>
-
 {% endblock %}

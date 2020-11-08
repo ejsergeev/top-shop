@@ -41,6 +41,11 @@ class DB
             \PDO::FETCH_ASSOC
         );
 
+        $this->connection->setAttribute(
+            \PDO::ATTR_ERRMODE,
+            \PDO::ERRMODE_EXCEPTION
+        );
+
         return $this->connection;
     }
 
@@ -76,6 +81,23 @@ class DB
     public function exec(string $sql, array $params = [])
     {
         $this->query($sql, $params);
+    }
+
+    public function beginTransaction()
+    {
+        $this->getConnection()->beginTransaction();
+    }
+
+    public function commit()
+    {
+        $this->getConnection()->commit();
+    }
+
+    public function rollBack()
+    {
+        if ($this->getConnection()->inTransaction()) {
+            $this->getConnection()->rollBack();
+        }
     }
 
     public function lastInsertId()
