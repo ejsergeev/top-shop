@@ -112,7 +112,21 @@ a {
 }
 
 .basket__item-name {
-  width: 60%;
+  width: 45%;
+}
+
+.basket__item-name a {
+  color: #0e1111;
+}
+
+.basket__item-price {
+  width: 15%;
+  text-align: center;
+}
+
+.basket__total {
+  margin-top: 20px;
+  text-align: right;
 }
 .basket__item-count, .basket__item-add, .basket__item-dec, .basket__item-del {
   width: 10%;

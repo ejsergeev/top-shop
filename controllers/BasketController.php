@@ -52,15 +52,13 @@ class BasketController extends Controller
 
   public function allAction()
   {
-      if (!empty($_SESSION['goods'])){
-        return $this->render('basket',
-        [
-          'basket' => $_SESSION['goods'],
+      $goods = $this->app->request->getSession('goods');
+
+      return $this->render('basket', [
+          'basket' => $goods,
+          'total' => $this->app->basketService->getTotal($goods),
           'title' => 'Basket'
-        ]);
-    } else {
-      return $this->render('basket', ['basket' => null]);
-    }
+      ]);
   }
 
 }
