@@ -251,3 +251,39 @@ a {
 .header__user {
   color: #fff;
 }
+
+.orders {
+  width: 100%;
+  margin-top: 20px;
+  border-collapse: collapse;
+}
+
+.orders th, .orders td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+.orders a {
+  color: #0e1111;
+  font-weight: bold;
+}
+
+.status {
+  text-transform: uppercase;
+  font-size: 13px;
+}
+
+.status--new { color: #1565c0; }
+.status--processing { color: #ef6c00; }
+.status--done { color: #2e7d32; }
+.status--cancelled { color: #9e9e9e; }
+
+.order-status {
+  margin-top: 20px;
+}
+
+.order-status select, .order-status input {
+  padding: 6px;
+  font-family: inherit;
+}

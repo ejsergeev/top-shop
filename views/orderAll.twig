@@ -1,0 +1,33 @@
+{% extends "main.twig" %}
+
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+  <h1>Orders</h1>
+  {% if orders %}
+    <table class="orders">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Date</th>
+          <th>Customer</th>
+          <th>Total</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+          <tr>
+            <td><a href="/order/one?id={{ order.id }}">{{ order.id }}</a></td>
+            <td>{{ order.date_created|date('d.m.Y H:i') }}</td>
+            <td>{{ order.name }}</td>
+            <td>{{ order.total|number_format(2, '.', ' ') }}</td>
+            <td class="status status--{{ order.status }}">{{ order.status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p>There are no orders yet</p>
+  {% endif %}
+{% endblock %}

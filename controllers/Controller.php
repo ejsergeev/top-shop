@@ -88,6 +88,7 @@ abstract class Controller
         $menu[] = ['name' => 'Basket', 'href' => '/basket/all'];
 
         if ($authService->isAuth()) {
+            $menu[] = ['name' => 'Orders', 'href' => '/order/all'];
             $menu[] = ['name' => 'Logout', 'href' => '/auth/logout'];
         } else {
             $menu[] = ['name' => 'Login', 'href' => '/auth/login'];

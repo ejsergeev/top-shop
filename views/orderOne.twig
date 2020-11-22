@@ -1,0 +1,45 @@
+{% extends "main.twig" %}
+
+{% block title %}Order #{{ order.id }}{% endblock %}
+
+{% block content %}
+  <h1>Order #{{ order.id }}</h1>
+  <p><b>DATE:</b> {{ order.date_created|date('d.m.Y H:i') }}</p>
+  <p><b>STATUS:</b> <span class="status status--{{ order.status }}">{{ order.status }}</span></p>
+  <p><b>NAME:</b> {{ order.name }}</p>
+  <p><b>PHONE:</b> {{ order.phone }}</p>
+  <p><b>ADDRESS:</b> {{ order.address }}</p>
+
+  <table class="orders">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th>Price</th>
+        <th>Count</th>
+        <th>Sum</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for item in items %}
+        <tr>
+          <td>{{ item.good_name }}</td>
+          <td>{{ item.price|number_format(2, '.', ' ') }}</td>
+          <td>{{ item.count }}</td>
+          <td>{{ (item.price * item.count)|number_format(2, '.', ' ') }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <p class="basket__total"><b>TOTAL:</b> {{ order.total|number_format(2, '.', ' ') }}</p>
+
+  {% if user.isAdmin %}
+    <form class="order-status" method="post" action="/order/status?id={{ order.id }}">
+      <select name="status">
+        {% for status in statuses %}
+          <option value="{{ status }}" {% if status == order.status %}selected{% endif %}>{{ status }}</option>
+        {% endfor %}
+      </select>
+      <input type="submit" value="Update status">
+    </form>
+  {% endif %}
+{% endblock %}
