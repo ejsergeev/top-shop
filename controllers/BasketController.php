@@ -2,8 +2,6 @@
 
 namespace App\controllers;
 
-use App\entities\Good;
-use App\repositories\GoodRepository;
 
 class BasketController extends Controller
 {
