@@ -1,6 +1,6 @@
 <?php
 
-return [
+$config = [
   'title' => 'Online Shop',
   'defaultControllerName' => 'goods',
   'components' => [
@@ -43,5 +43,12 @@ return [
       'class' => App\services\AuthService::class
     ]
   ]
-
 ];
+
+$localConfig = __DIR__ . '/local.php';
+
+if (file_exists($localConfig)) {
+  $config = array_replace_recursive($config, include $localConfig);
+}
+
+return $config;

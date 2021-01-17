@@ -1,0 +1,16 @@
+<?php
+
+// Copy this file to config/local.php and adjust the values for your environment.
+// config/local.php is ignored by git and overrides config/Main.php.
+
+return [
+  'components' => [
+    'db' => [
+      'config' => [
+        'host' => 'localhost',
+        'username' => 'root',
+        'password' => '',
+      ]
+    ],
+  ],
+];
