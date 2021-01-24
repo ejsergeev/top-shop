@@ -25,7 +25,6 @@ class GoodController extends Controller
             'goods' => $goods,
             'page' => $page,
             'pages' => $pages,
-            'title' => $this->app->getConfig('title'),
         ]);
     }
 

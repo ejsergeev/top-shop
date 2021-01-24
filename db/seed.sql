@@ -1,4 +1,4 @@
-USE shop_db;
+USE top_shop;
 
 -- admin / 123456
 INSERT INTO users_tbl (user_name, user_surname, user_login, user_password, user_email, isAdmin) VALUES

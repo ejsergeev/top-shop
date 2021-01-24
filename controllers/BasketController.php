@@ -53,8 +53,7 @@ class BasketController extends Controller
 
       return $this->render('basket', [
           'basket' => $goods,
-          'total' => $this->app->basketService->getTotal($goods),
-          'title' => 'Basket'
+          'total' => $this->app->basketService->getTotal($goods)
       ]);
   }
 

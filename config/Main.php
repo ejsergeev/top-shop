@@ -1,7 +1,7 @@
 <?php
 
 $config = [
-  'title' => 'Online Shop',
+  'title' => 'Top Shop',
   'defaultControllerName' => 'goods',
   'components' => [
     'db' => [
@@ -9,7 +9,7 @@ $config = [
       'config' => [
         'driver' => 'mysql',
         'host' => 'localhost',
-        'dbname' => 'shop_db',
+        'dbname' => 'top_shop',
         'charset' => 'UTF8',
         'username' => 'root',
         'password' => '',
